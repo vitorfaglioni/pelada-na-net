@@ -3,8 +3,7 @@ name: Deploy Pelada na Net to Github Pages
 
 on:
   push:
-<<<<<<< HEAD
-    branches: [ main ]
+    branches: [ master ]
 
   workflow_dispatch:
 
@@ -12,11 +11,6 @@ on:
   schedule:
     - cron: '15 * * * *'
 
-=======
-    branches: [ master ]
-  workflow_dispatch:
-
->>>>>>> 4965e594d937e1664d6e3cb235889f65400f5d24
 permissions:
   contents: read
   pages: write
@@ -29,7 +23,6 @@ jobs:
       - name: Checkout your repository using git
         uses: actions/checkout@v4
 
-<<<<<<< HEAD
       - name: Install yt-dlp
         run: |
           pipx install yt-dlp
@@ -37,16 +30,8 @@ jobs:
 
       - name: Install, build, and upload your site
         uses: withastro/action@v2
-        # with:
-          # path: .
-          # node-version: 20
-          # package-manager: pnpm@latest
-=======
-      - name: Install, build, and upload your site
-        uses: withastro/action@v2
         with:
           node-version: 24
->>>>>>> 4965e594d937e1664d6e3cb235889f65400f5d24
 
   deploy:
     needs: build
