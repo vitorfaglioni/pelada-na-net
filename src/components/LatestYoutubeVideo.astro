@@ -1,0 +1,59 @@
+
+---
+import { execFileSync } from "node:child_process";
+
+interface Props {
+    playlistId: string;
+}
+
+const { playlistId } = Astro.props;
+
+let videoId = "";
+
+try {
+    videoId = execFileSync("yt-dlp", [
+        "--flat-playlist",
+        "--playlist-items", "1",
+        "--no-warnings",
+        "--print", "%(id)s",
+        `https://www.youtube.com/playlist?list=${playlistId}`
+    ], {
+        encoding: "utf-8",
+        timeout: 30000
+    }).trim();
+
+    console.log("Último vídeo do YouTube:", videoId);
+
+} catch (error) {
+    console.error("Erro ao consultar YouTube:", error);
+}
+---
+
+{videoId ? (
+    <div class="youtube-player">
+        <iframe
+            src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+            title="Último episódio do Pelada na Net"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+        ></iframe>
+    </div>
+) : (
+    <p>Vídeo temporariamente indisponível.</p>
+)}
+
+<style>
+    .youtube-player {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-radius: 8px;
+    }
+
+    iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+</style>
